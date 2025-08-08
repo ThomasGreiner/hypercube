@@ -10,6 +10,7 @@ var gui = require("nw.gui");
 
 import * as nav from "/lib/nav.js";
 import * as backgroundCreator from "./backgroundCreator.js";
+import { GET } from "./dom.js";
 
 function setMaximized(maximized) {
   document.documentElement.classList.toggle("maximized", maximized);

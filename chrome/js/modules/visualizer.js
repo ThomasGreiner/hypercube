@@ -7,6 +7,8 @@
  */
 
 import * as database from "/lib/database.js";
+import { GET } from "./dom.js";
+import { Cluster, Node } from "./node.js";
 
 export function show() {
   element.classList.remove("hidden");

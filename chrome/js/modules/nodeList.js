@@ -7,6 +7,8 @@
  */
 
 import * as backgroundCreator from "./backgroundCreator.js";
+import { Node } from "./node.js";
+import { ToolbarButton } from "./toolbarButton.js";
 import * as visualizer from "./visualizer.js";
 
 //TEST
@@ -76,7 +78,7 @@ var extensions = [
   }
 ];
 
-var Tabbar = new (function() {
+export var Tabbar = new (function() {
   var _bg;
 
   this.init = function(html, bg) {
@@ -90,7 +92,7 @@ var Tabbar = new (function() {
   }
 })();
 
-var Taskbar = new (function() {
+export var Taskbar = new (function() {
   this.init = function(html) {
     for(var i in tasks) {
       var node = new Node(html, "small", "right");
@@ -99,14 +101,10 @@ var Taskbar = new (function() {
   }
 })();
 
-var Toolbar = new (function() {
+export var Toolbar = new (function() {
   this.init = function(html) {
     extensions.forEach(function(extension) {
       new ToolbarButton(html, extension);
     });
   }
 })();
-
-window.Tabbar = Tabbar;
-window.Taskbar = Taskbar;
-window.Toolbar = Toolbar;

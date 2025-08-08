@@ -6,57 +6,30 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
+var gui = require("nw.gui");
+
 import * as database from "/lib/database.js";
+import { GET } from "./modules/dom.js";
 
-var isDevMode = false;
+window.isDevMode = false;
 
-HTMLElement.prototype.create = function(type) {
-  var element = document.createElement(type);
-  this.appendChild(element);
-  return element;
-}
-
-function GET(selector) {
-  return document.querySelector(selector);
-}
-window.GET = GET;
-
-function browserChrome(module) {
-  if (module in browserChrome.modules) {
-    if (typeof browserChrome.modules[module] == "function") {
-      browserChrome.modules[module] = browserChrome.modules[module]();
-    }
-    
-    return browserChrome.modules[module];
-  }
-  
-  return browserChrome.modules[""];
-}
-browserChrome.modules = Object.create(null);
-browserChrome.modules[""] = Object.create(null);
-
-(function() {
-  var gui = require("nw.gui");
-  
+(async function() {
   database.init(gui.App.dataPath);
   
-  document.addEventListener("DOMContentLoaded", async function() {
-    GET("#close").addEventListener("click", function() {
-      gui.Window.get().close();
-    }, false);
-    
-    await import("./modules/node.js");
-    await import("./modules/nodeList.js");
-    await import("./modules/toolbarButton.js");
-    
-    // initialize necessary modules that are not being required by any module
-    import("./modules/addressbar.js");
-    import("./modules/header.js");
-    import("./modules/navigation.js");
-    
-    // old-style module loading
-    Toolbar.init(GET("#toolbar"));
-    Tabbar.init(GET("#tabs_list"), GET("#tabs_bg"));
+  GET("#close").addEventListener("click", function() {
+    gui.Window.get().close();
   }, false);
+  
+  // initialize necessary modules that are not being required by any module
+  await Promise.all([
+    import("./modules/addressbar.js"),
+    import("./modules/header.js"),
+    import("./modules/navigation.js")
+  ]);
+  
+  // old-style module loading
+  const { Tabbar, Toolbar } = await import("./modules/nodeList.js");
+  Toolbar.init(GET("#toolbar"));
+  Tabbar.init(GET("#tabs_list"), GET("#tabs_bg"));
 })();
 

@@ -8,6 +8,7 @@
 
 import * as database from "/lib/database.js";
 import * as nav from "/lib/nav.js";
+import { create } from "./dom.js";
 import * as visualizer from "./visualizer.js";
 
 var Movable = (function(html) {
@@ -53,7 +54,7 @@ var Movable = (function(html) {
   }, false);
 });
 
-var Node = (function(id, name, url) {
+export var Node = (function(id, name, url) {
   var _id = id;
   var _name = name;
   var _url = url;
@@ -102,7 +103,7 @@ var Node = (function(id, name, url) {
 
     var click = false;
 
-    _html = html.create("nobr");
+    _html = create(html, "nobr");
     _html.id = _id;
     _html.classList.add("node");
     _html.classList.add(_size);
@@ -146,7 +147,7 @@ var Node = (function(id, name, url) {
       }, false);
     }
     
-    var name = _html.create("div");
+    var name = create(_html, "div");
     name.classList.add("node-title");
     name.innerText = _name;
     if(_isMovable) {
@@ -169,7 +170,7 @@ var Node = (function(id, name, url) {
 });
 Node.prototype = new Movable();
 
-var Cluster = (function(id, name) {
+export var Cluster = (function(id, name) {
   var _id = id;
   var _name = name;
   var _html;
@@ -183,7 +184,7 @@ var Cluster = (function(id, name) {
     _html.classList.add("cluster");
     _html.style.backgroundImage = "url(img/logo.svg)";
     
-    var name = _html.create("div");
+    var name = create(_html, "div");
     name.classList.add("cluster-title");
     name.innerText = _name;
     
@@ -198,7 +199,3 @@ var Cluster = (function(id, name) {
   }
 });
 Cluster.prototype = new Movable();
-
-window.Cluster = Cluster;
-window.Movable = Movable;
-window.Node = Node;

@@ -7,6 +7,7 @@
  */
 
 import * as nav from "/lib/nav.js";
+import { GET } from "./dom.js";
 
 var reURL = /^(([^:]+):(\/\/)?)?(([^\.]+\.)*)([^\/\?]+)(\/.*)?$/;
 

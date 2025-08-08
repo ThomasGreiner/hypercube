@@ -8,6 +8,7 @@
 
 import * as history from "/lib/history.js";
 import * as nav from "/lib/nav.js";
+import { GET } from "./dom.js";
 import * as renderer from "./renderer.js";
 
 function clear() {

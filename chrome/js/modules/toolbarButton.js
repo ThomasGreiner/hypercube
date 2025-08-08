@@ -6,8 +6,10 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
-var ToolbarButton = (function(html, data) {
-  var _div = html.create("div");
+import { create } from "./dom.js";
+
+export var ToolbarButton = (function(html, data) {
+  var _div = create(html, "div");
   _div.classList.add("element");
   _div.classList.add(data.type);
   
@@ -15,9 +17,7 @@ var ToolbarButton = (function(html, data) {
     _div.addEventListener("click", data.onclick, false);
   }
   
-  var _icon = _div.create("img");
+  var _icon = create(_div, "img");
   _icon.src = data.image;
   //...
 });
-
-window.ToolbarButton = ToolbarButton;
