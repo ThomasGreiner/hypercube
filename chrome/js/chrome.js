@@ -6,6 +6,8 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
+import * as database from "/lib/database.js";
+
 var isDevMode = false;
 
 HTMLElement.prototype.create = function(type) {
@@ -17,6 +19,7 @@ HTMLElement.prototype.create = function(type) {
 function GET(selector) {
   return document.querySelector(selector);
 }
+window.GET = GET;
 
 function browserChrome(module) {
   if (module in browserChrome.modules) {
@@ -35,17 +38,21 @@ browserChrome.modules[""] = Object.create(null);
 (function() {
   var gui = require("nw.gui");
   
-  require("../lib/database").init(gui.App.dataPath);
+  database.init(gui.App.dataPath);
   
-  document.addEventListener("DOMContentLoaded", function() {
+  document.addEventListener("DOMContentLoaded", async function() {
     GET("#close").addEventListener("click", function() {
       gui.Window.get().close();
     }, false);
     
+    await import("./modules/node.js");
+    await import("./modules/nodeList.js");
+    await import("./modules/toolbarButton.js");
+    
     // initialize necessary modules that are not being required by any module
-    browserChrome("addressbar");
-    browserChrome("header");
-    browserChrome("navigation");
+    import("./modules/addressbar.js");
+    import("./modules/header.js");
+    import("./modules/navigation.js");
     
     // old-style module loading
     Toolbar.init(GET("#toolbar"));

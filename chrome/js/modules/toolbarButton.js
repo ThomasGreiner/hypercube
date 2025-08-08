@@ -19,3 +19,5 @@ var ToolbarButton = (function(html, data) {
   _icon.src = data.image;
   //...
 });
+
+window.ToolbarButton = ToolbarButton;

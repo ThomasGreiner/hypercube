@@ -6,10 +6,9 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
-var database = require("../lib/database");
-var nav = require("../lib/nav");
-
-var visualizer = browserChrome("visualizer");
+import * as database from "/lib/database.js";
+import * as nav from "/lib/nav.js";
+import * as visualizer from "./visualizer.js";
 
 var Movable = (function(html) {
   if(!html) return;
@@ -199,3 +198,7 @@ var Cluster = (function(id, name) {
   }
 });
 Cluster.prototype = new Movable();
+
+window.Cluster = Cluster;
+window.Movable = Movable;
+window.Node = Node;

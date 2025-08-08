@@ -6,6 +6,9 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
+import * as backgroundCreator from "./backgroundCreator.js";
+import * as visualizer from "./visualizer.js";
+
 //TEST
 var tabs = [
   {
@@ -60,7 +63,7 @@ var extensions = [
     image: "img/logo.svg",
     onclick: function()
     {
-      browserChrome("visualizer").show();
+      visualizer.show();
     }
   },
   {
@@ -83,7 +86,7 @@ var Tabbar = new (function() {
       //...
     }
     
-    browserChrome("backgroundCreator").create(bg, 90, 22, 22, false, false);
+    backgroundCreator.create(bg, 90, 22, 22, false, false);
   }
 })();
 
@@ -103,3 +106,7 @@ var Toolbar = new (function() {
     });
   }
 })();
+
+window.Tabbar = Tabbar;
+window.Taskbar = Taskbar;
+window.Toolbar = Toolbar;
