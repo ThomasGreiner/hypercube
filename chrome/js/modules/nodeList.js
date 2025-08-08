@@ -81,7 +81,7 @@ var extensions = [
 export var Tabbar = new (function() {
   var _bg;
 
-  this.init = function(html, bg) {
+  this.start = function(html, bg) {
     for(var i in tabs) {
       var node = new Node(null, tabs[i].title, tabs[i].url);
       node.render(html, "small", "left", false);
@@ -93,7 +93,7 @@ export var Tabbar = new (function() {
 })();
 
 export var Taskbar = new (function() {
-  this.init = function(html) {
+  this.start = function(html) {
     for(var i in tasks) {
       var node = new Node(html, "small", "right");
       //...
@@ -102,7 +102,7 @@ export var Taskbar = new (function() {
 })();
 
 export var Toolbar = new (function() {
-  this.init = function(html) {
+  this.start = function(html) {
     extensions.forEach(function(extension) {
       new ToolbarButton(html, extension);
     });

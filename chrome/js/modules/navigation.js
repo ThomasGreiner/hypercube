@@ -11,6 +11,9 @@ import * as nav from "/lib/nav.js";
 import { GET } from "./dom.js";
 import * as renderer from "./renderer.js";
 
+var ctx;
+var defaultColor = [0, 0, 50, 1];
+
 function clear() {
   ctx.clearRect(0, 0, 100, 100);
 }
@@ -89,45 +92,45 @@ export function draw() {
   drawArrow();
 }
 
-var defaultColor = [0, 0, 50, 1];
-
-var canvas = GET("#navigation");
-canvas.width = 100;
-canvas.height = 100;
-var ctx = canvas.getContext("2d");
-
-drawTriangle();
-drawArrow();
-
-canvas.addEventListener("click", function(e) {
-  history.back();
-}, false);
-
-canvas.addEventListener("mousemove", function(e) {
-  clear();
+export function start() {
+  var canvas = GET("#navigation");
+  canvas.width = 100;
+  canvas.height = 100;
+  ctx = canvas.getContext("2d");
+  
   drawTriangle();
-  
-  //determine colors
-  var rgb1 = [defaultColor[0], defaultColor[1], defaultColor[2], 0.1];
-  var color = renderer.getDominantColor();
-  if (color[0] != 255 && color[1] != 255 && color[2] != 255) {
-    rgb1 = [color[0], color[1], color[2], 0.01];
-  }
-  var rgb2 = getNegativeColor(rgb1);
-  
-  var gradient = ctx.createRadialGradient(e.offsetX, e.offsetY, 5, e.offsetX, e.offsetY, 50);
-  gradient.addColorStop(0, "rgba(" + rgb2.join(",") + ")");
-  gradient.addColorStop(0.99, "rgba(" + rgb1.join(",") + ")");
-  gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
-  drawTriangle(gradient);
-  
   drawArrow();
-}, false);
-
-canvas.addEventListener("mouseout", function() {
-  draw();
-}, false);
-
-nav.on("historychange", function() {
-  drawArrow();
-});
+  
+  canvas.addEventListener("click", function(e) {
+    history.back();
+  }, false);
+  
+  canvas.addEventListener("mousemove", function(e) {
+    clear();
+    drawTriangle();
+    
+    //determine colors
+    var rgb1 = [defaultColor[0], defaultColor[1], defaultColor[2], 0.1];
+    var color = renderer.getDominantColor();
+    if (color[0] != 255 && color[1] != 255 && color[2] != 255) {
+      rgb1 = [color[0], color[1], color[2], 0.01];
+    }
+    var rgb2 = getNegativeColor(rgb1);
+    
+    var gradient = ctx.createRadialGradient(e.offsetX, e.offsetY, 5, e.offsetX, e.offsetY, 50);
+    gradient.addColorStop(0, "rgba(" + rgb2.join(",") + ")");
+    gradient.addColorStop(0.99, "rgba(" + rgb1.join(",") + ")");
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+    drawTriangle(gradient);
+    
+    drawArrow();
+  }, false);
+  
+  canvas.addEventListener("mouseout", function() {
+    draw();
+  }, false);
+  
+  nav.on("historychange", function() {
+    drawArrow();
+  });
+}

@@ -6,30 +6,39 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
-var gui = require("nw.gui");
+const gui = require("nw.gui");
 
-import * as database from "/lib/database.js";
+import { start as startDatabase } from "/lib/database.js";
+import { start as startHistory } from "/lib/history.js";
+import { start as startAddressbar } from "./modules/addressbar.js";
 import { GET } from "./modules/dom.js";
+import { start as startHeader } from "./modules/header.js";
+import { start as startNavigation } from "./modules/navigation.js";
+import { Tabbar, Toolbar } from "./modules/nodeList.js";
+import { start as startRenderer } from "./modules/renderer.js";
+import { start as startVisualizer } from "./modules/visualizer.js";
 
 window.isDevMode = false;
 
-(async function() {
-  database.init(gui.App.dataPath);
+async function bootstrap() {
+  startDatabase(gui.App.dataPath);
+  startHistory();
   
   GET("#close").addEventListener("click", function() {
     gui.Window.get().close();
   }, false);
   
+  startRenderer();
+  startVisualizer();
+  
   // initialize necessary modules that are not being required by any module
-  await Promise.all([
-    import("./modules/addressbar.js"),
-    import("./modules/header.js"),
-    import("./modules/navigation.js")
-  ]);
+  startAddressbar();
+  startHeader();
+  startNavigation();
   
   // old-style module loading
-  const { Tabbar, Toolbar } = await import("./modules/nodeList.js");
-  Toolbar.init(GET("#toolbar"));
-  Tabbar.init(GET("#tabs_list"), GET("#tabs_bg"));
-})();
+  Toolbar.start(GET("#toolbar"));
+  Tabbar.start(GET("#tabs_list"), GET("#tabs_bg"));
+}
 
+void bootstrap();

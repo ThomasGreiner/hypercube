@@ -19,24 +19,6 @@ function calculateBrightness(color) {
     + 0.068 * Math.pow(color[2], 2));
 }
 
-GET("#browser").addEventListener("load", function() {
-  nav.emit("pageloadend");
-}, false);
-
-nav.on("locationchange", function(url) {
-  nav.emit("pageloadstart");
-  
-  if (reInternalURL.test(url)) {
-    url = url.replace(reInternalURL, "$3.htm");
-  } else if(url.indexOf("://") == -1) {
-    url = "http://" + url;
-  }
-  GET("#browser").src = url;
-  
-  dominantColor = null;
-  dominantColorBrightness = null;
-}, false);
-
 export function getDominantColor() {
   return dominantColor || [255, 255, 255, 1];
 }
@@ -47,4 +29,24 @@ export function getDominantColorBrightness() {
 
 export function setDominantColor(value) {
   dominantColor = value;
+}
+
+export function start() {
+  GET("#browser").addEventListener("load", function() {
+    nav.emit("pageloadend");
+  }, false);
+
+  nav.on("locationchange", function(url) {
+    nav.emit("pageloadstart");
+    
+    if (reInternalURL.test(url)) {
+      url = url.replace(reInternalURL, "$3.htm");
+    } else if(url.indexOf("://") == -1) {
+      url = "http://" + url;
+    }
+    GET("#browser").src = url;
+    
+    dominantColor = null;
+    dominantColorBrightness = null;
+  }, false);
 }

@@ -10,6 +10,10 @@ import * as database from "/lib/database.js";
 import { GET } from "./dom.js";
 import { Cluster, Node } from "./node.js";
 
+var connectionList = null;
+var element;
+var nodeList = [];
+
 export function show() {
   element.classList.remove("hidden");
   renderConnections();
@@ -120,10 +124,10 @@ export function renderConnections() {
   }
 }
 
-var nodeList = [];
-var connectionList = null;
-var element = GET("#visualizer");
-var hideBtn = GET("#hide_visualizer");
-hideBtn.addEventListener("click", hide, true);
-database.getNodes(null, renderNodes);
-window.addEventListener("resize", renderConnections, false);
+export function start() {
+  element = GET("#visualizer");
+  var hideBtn = GET("#hide_visualizer");
+  hideBtn.addEventListener("click", hide, true);
+  database.getNodes(null, renderNodes);
+  window.addEventListener("resize", renderConnections, false);
+}
