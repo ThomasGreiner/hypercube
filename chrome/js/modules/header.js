@@ -6,35 +6,49 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
-var gui = require("nw.gui");
+const gui = require("nw.gui");
 
 import * as nav from "/lib/nav.js";
 import * as backgroundCreator from "./backgroundCreator.js";
 import { $ } from "./dom.js";
 
 function setMaximized(maximized) {
-  document.documentElement.classList.toggle("maximized", maximized);
+  document.body.classList.toggle("maximized", maximized);
 }
 
 export function start() {
   backgroundCreator.create($("#header_bg"), 0, 46, 46, true, true);
-
-  var win = gui.Window.get();
-  win.on("maximize", setMaximized.bind(null, true));
-  win.on("unmaximize", setMaximized.bind(null, false));
-  win.on("enter-fullscreen", setMaximized.bind(null, true));
-  win.on("leave-fullscreen", setMaximized.bind(null, false));
-
+  
+  const win = gui.Window.get();
+  win.on("enter-fullscreen", () => setMaximized(true));
+  win.on("leave-fullscreen", () => setMaximized(false));
+  win.on("maximize", () => setMaximized(true));
+  win.on("restore", () => setMaximized(false));
+  
   // initialize progress bar
-  var done = 0;
-  var todo = 0;
-
+  let done = 0;
+  let todo = 0;
+  
+  // TODO: event not received while web content is focused
+  document.body.addEventListener("keyup", (event) => {
+    switch (event.key) {
+      case "F11": {
+        if (!document.fullscreen) {
+          document.body.requestFullscreen();
+        } else {
+          document.exitFullscreen();
+        }
+        break;
+      }
+    }
+  });
+  
   nav.on("pageloadstart", function() {
     done = 0;
     todo = 0;
     $("#loadprogress").value = 0;
   });
-
+  
   nav.on("pageloadend", function() {
     $("#loadprogress").value = 0;
   });

@@ -28,12 +28,13 @@ function handleAddressbarClick() {
   $("#addressbar-input").select();
 }
 
-function handleAddressbarKeypress(event) {
-  switch (event.charCode) {
-    //Enter
-    case 13: {
+function handleAddressbarKey(event) {
+  switch (event.key) {
+    case "Enter": {
       nav.navigateTo($("#addressbar-input").value);
       $("#addressbar").classList.add("show");
+      event.preventDefault();
+      event.stopPropagation();
       break;
     }
   }
@@ -80,7 +81,7 @@ function handleLocationChange(url) {
 
 export function start() {
   $("#addressbar-box").addEventListener("click", handleAddressbarClick);
-  $("#addressbar-input").addEventListener("keypress", handleAddressbarKeypress);
+  $("#addressbar-input").addEventListener("keyup", handleAddressbarKey);
   $("#addressbar-input").addEventListener("blur", handleAddressbarBlur);
   nav.on("locationchange", handleLocationChange);
 }
