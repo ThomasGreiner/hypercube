@@ -8,16 +8,18 @@
 
 import { create } from "./dom.js";
 
-export var ToolbarButton = (function(html, data) {
-  var _div = create(html, "div");
-  _div.classList.add("element");
-  _div.classList.add(data.type);
-  
-  if ("onclick" in data) {
-    _div.addEventListener("click", data.onclick, false);
+export class ToolbarButton {
+  constructor(parent, data) {
+    const wrapper = create(parent, "div");
+    wrapper.classList.add("element");
+    wrapper.classList.add(data.type);
+    
+    if ("onclick" in data) {
+      wrapper.addEventListener("click", data.onclick);
+    }
+    
+    const icon = create(wrapper, "img");
+    icon.src = data.image;
+    //...
   }
-  
-  var _icon = create(_div, "img");
-  _icon.src = data.image;
-  //...
-});
+}

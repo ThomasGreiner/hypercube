@@ -102,9 +102,9 @@ export var Taskbar = new (function() {
 })();
 
 export var Toolbar = new (function() {
-  this.start = function(html) {
+  this.start = function(parent) {
     extensions.forEach(function(extension) {
-      new ToolbarButton(html, extension);
+      new ToolbarButton(parent, extension);
     });
   }
 })();
