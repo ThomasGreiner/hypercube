@@ -7,7 +7,7 @@
  */
 
 import * as database from "/lib/database.js";
-import { GET } from "./dom.js";
+import { $ } from "./dom.js";
 import { Cluster, Node } from "./node.js";
 
 var connectionList = null;
@@ -89,7 +89,7 @@ export function renderConnections() {
   if (nodeList.length < 2)
     return;
   
-  var canvas = GET("#visualizer_bg");
+  var canvas = $("#visualizer_bg");
   canvas.width = element.offsetWidth;
   canvas.height = element.offsetHeight;
   var ctx = canvas.getContext("2d");
@@ -125,8 +125,8 @@ export function renderConnections() {
 }
 
 export function start() {
-  element = GET("#visualizer");
-  var hideBtn = GET("#hide_visualizer");
+  element = $("#visualizer");
+  var hideBtn = $("#hide_visualizer");
   hideBtn.addEventListener("click", hide, true);
   database.getNodes(null, renderNodes);
   window.addEventListener("resize", renderConnections, false);

@@ -7,7 +7,7 @@
  */
 
 import * as nav from "/lib/nav.js";
-import { GET } from "./dom.js";
+import { $ } from "./dom.js";
 
 var dominantColor = null;
 var dominantColorBrightness = null;
@@ -32,7 +32,7 @@ export function setDominantColor(value) {
 }
 
 export function start() {
-  GET("#browser").addEventListener("load", function() {
+  $("#browser").addEventListener("load", function() {
     nav.emit("pageloadend");
   }, false);
 
@@ -44,7 +44,7 @@ export function start() {
     } else if(url.indexOf("://") == -1) {
       url = "http://" + url;
     }
-    GET("#browser").src = url;
+    $("#browser").src = url;
     
     dominantColor = null;
     dominantColorBrightness = null;

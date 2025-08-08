@@ -8,7 +8,7 @@
 
 import * as history from "/lib/history.js";
 import * as nav from "/lib/nav.js";
-import { GET } from "./dom.js";
+import { $ } from "./dom.js";
 import * as renderer from "./renderer.js";
 
 var ctx;
@@ -93,7 +93,7 @@ export function draw() {
 }
 
 export function start() {
-  var canvas = GET("#navigation");
+  var canvas = $("#navigation");
   canvas.width = 100;
   canvas.height = 100;
   ctx = canvas.getContext("2d");

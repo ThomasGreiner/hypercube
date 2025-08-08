@@ -7,70 +7,80 @@
  */
 
 import * as nav from "/lib/nav.js";
-import { GET } from "./dom.js";
+import { $, create } from "./dom.js";
 
 const reURL = /^(([^:]+):(\/\/)?)?(([^\.]+\.)*)([^\/\?]+)(\/.*)?$/;
 
-function getURLFragment(type, value) {
-  return "<span class='" + type + "'>" + value + "</span>";
+function getUrlFragment(types, value) {
+  const element = create(null, "span");
+  element.classList.add(...types);
+  element.textContent = value;
+  return element;
+}
+
+function handleAddressbarBlur() {
+  $("#addressbar").classList.add("show");
+  // TODO: revert to previous URL
+}
+
+function handleAddressbarClick() {
+  $("#addressbar").classList.remove("show");
+  $("#addressbar-input").select();
+}
+
+function handleAddressbarKeypress(event) {
+  switch (event.charCode) {
+    //Enter
+    case 13: {
+      nav.navigateTo($("#addressbar-input").value);
+      $("#addressbar").classList.add("show");
+      break;
+    }
+  }
+}
+
+function handleLocationChange(url) {
+  const input = $("#addressbar-input");
+  input.value = url;
+  if (!input.value) {
+    // TODO: revert to previous URL
+  }
+  
+  // parse URL
+  // TODO: instead use new URL()
+  let urlParts = input.value.match(reURL);
+  urlParts = {
+    protocol: urlParts[2],
+    subdomain: urlParts[5] && urlParts[4] && urlParts[4].slice(0, -urlParts[5].length) || undefined,
+    domain: urlParts[5] && urlParts[5] + urlParts[6] || urlParts[6],
+    querystring: urlParts[7]
+  };
+  
+  // format URL
+  const addressbar = $("#addressbar-box");
+  addressbar.innerHTML = "";
+  
+  switch (urlParts.protocol) {
+    case "hypercube":
+    case "about": {
+      addressbar.append(
+        getUrlFragment(["protocol", "special"], "Hypercube"),
+        getUrlFragment(["domain"], urlParts.domain)
+      );
+      break;
+    }
+    default: {
+      const formattedUrlParts = Object.entries(urlParts)
+        .filter(([type, urlPart]) => !!urlPart)
+        .map(([type, urlPart]) => getUrlFragment([type], urlPart));
+      addressbar.append(...formattedUrlParts);
+    }
+  }
 }
 
 export function start() {
-  const wrapper = GET("#addressbar");
-  const box = GET("#addressbar-box");
-  const input = GET("#addressbar-input");
-
-  box.addEventListener("click", function() {
-    wrapper.classList.remove("show");
-    input.select();
-  }, false);
-
-  input.addEventListener("keypress", function(e) {
-    switch (e.charCode) {
-      //Enter
-      case 13:
-        nav.navigateTo(input.value);
-        wrapper.classList.add("show");
-        break;
-    }
-  }, false);
-
-  input.addEventListener("blur", function() {
-    wrapper.classList.add("show");
-    // TODO: revert to previous URL
-  }, false);
-
-  nav.on("locationchange", function(url) {
-    input.value = url;
-    
-    if (!input.value) {
-      // TODO: revert to previous URL
-    }
-    
-    // parse URL
-    var urlParts = input.value.match(reURL);
-    urlParts = {
-      protocol: urlParts[2],
-      subdomain: urlParts[5] && urlParts[4] && urlParts[4].slice(0, -urlParts[5].length) || undefined,
-      domain: urlParts[5] && urlParts[5] + urlParts[6] || urlParts[6],
-      querystring: urlParts[7]
-    };
-    
-    // format URL
-    var url = "";
-    switch (urlParts.protocol) {
-      case "hypercube":
-      case "about":
-        url = getURLFragment("protocol special", "Hypercube")
-          + getURLFragment("domain", urlParts.domain);
-        break;
-      default:
-        for (var i in urlParts) {
-          if (urlParts[i]) {
-            url += getURLFragment(i, urlParts[i]);
-          }
-        }
-    }
-    box.innerHTML = url;
-  });
+  $("#addressbar-box").addEventListener("click", handleAddressbarClick);
+  $("#addressbar-input").addEventListener("keypress", handleAddressbarKeypress);
+  $("#addressbar-input").addEventListener("blur", handleAddressbarBlur);
+  nav.on("locationchange", handleLocationChange);
 }

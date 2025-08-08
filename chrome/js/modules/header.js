@@ -10,14 +10,14 @@ var gui = require("nw.gui");
 
 import * as nav from "/lib/nav.js";
 import * as backgroundCreator from "./backgroundCreator.js";
-import { GET } from "./dom.js";
+import { $ } from "./dom.js";
 
 function setMaximized(maximized) {
   document.documentElement.classList.toggle("maximized", maximized);
 }
 
 export function start() {
-  backgroundCreator.create(GET("#header_bg"), 0, 46, 46, true, true);
+  backgroundCreator.create($("#header_bg"), 0, 46, 46, true, true);
 
   var win = gui.Window.get();
   win.on("maximize", setMaximized.bind(null, true));
@@ -32,10 +32,10 @@ export function start() {
   nav.on("pageloadstart", function() {
     done = 0;
     todo = 0;
-    GET("#loadprogress").value = 0;
+    $("#loadprogress").value = 0;
   });
 
   nav.on("pageloadend", function() {
-    GET("#loadprogress").value = 0;
+    $("#loadprogress").value = 0;
   });
 }

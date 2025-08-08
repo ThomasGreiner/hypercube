@@ -11,7 +11,7 @@ const gui = require("nw.gui");
 import { start as startDatabase } from "/lib/database.js";
 import { start as startHistory } from "/lib/history.js";
 import { start as startAddressbar } from "./modules/addressbar.js";
-import { GET } from "./modules/dom.js";
+import { $ } from "./modules/dom.js";
 import { start as startHeader } from "./modules/header.js";
 import { start as startNavigation } from "./modules/navigation.js";
 import { Tabbar, Toolbar } from "./modules/nodeList.js";
@@ -24,7 +24,7 @@ async function bootstrap() {
   startDatabase(gui.App.dataPath);
   startHistory();
   
-  GET("#close").addEventListener("click", function() {
+  $("#close").addEventListener("click", function() {
     gui.Window.get().close();
   }, false);
   
@@ -37,8 +37,8 @@ async function bootstrap() {
   startNavigation();
   
   // old-style module loading
-  Toolbar.start(GET("#toolbar"));
-  Tabbar.start(GET("#tabs_list"), GET("#tabs_bg"));
+  Toolbar.start($("#toolbar"));
+  Tabbar.start($("#tabs_list"), $("#tabs_bg"));
 }
 
 void bootstrap();
