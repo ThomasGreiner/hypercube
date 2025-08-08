@@ -33,7 +33,11 @@
       "url": "https://github.com/ThomasGreiner/hypercube.git"
     }
   ],
+  "scripts": {
+    "start": "nw"
+  },
   "dependencies": {
-    "nedb": "^0.10.4"
+    "nedb": "^0.10.4",
+    "nw": "0.95.0-sdk"
   }
 }

@@ -60,7 +60,7 @@ var extensions = [
     image: "img/logo.svg",
     onclick: function()
     {
-      chrome("visualizer").show();
+      browserChrome("visualizer").show();
     }
   },
   {
@@ -83,7 +83,7 @@ var Tabbar = new (function() {
       //...
     }
     
-    chrome("backgroundCreator").create(bg, 90, 22, 22, false, false);
+    browserChrome("backgroundCreator").create(bg, 90, 22, 22, false, false);
   }
 })();
 

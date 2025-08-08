@@ -10,8 +10,9 @@ Limitations and other important information about the prototype can be found in 
 
 ## Setup
 
-- Download [node-webkit][nw]
-- Execute the included `nw` executable with the path to this directory as a parameter (e.g. `~/programs/nw .`)
+- Install Node v20.
+- Run `npm install` to install dependencies.
+- Run `npm start` to start Hypercube
 
 ## Known Issues
 
@@ -20,4 +21,3 @@ Limitations and other important information about the prototype can be found in 
 - Linux x86: `sudo ln -s /lib/i386-linux-gnu/libudev.so.1 /lib/i386-linux-gnu/libudev.so.0`
 
 [bachelorthesis]: https://www.greinr.com/bachelorthesis/conception-and-prototyping-of-a-modern-browsers-user-interface
-[nw]: https://github.com/nwjs/nw.js

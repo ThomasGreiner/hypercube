@@ -6,7 +6,7 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
-chrome.modules["header"] = function() {
+browserChrome.modules["header"] = function() {
   var gui = require("nw.gui");
   var nav = require("../lib/nav");
   
@@ -14,7 +14,7 @@ chrome.modules["header"] = function() {
     document.documentElement.classList.toggle("maximized", maximized);
   }
   
-  chrome("backgroundCreator").create(GET("#header_bg"), 0, 46, 46, true, true);
+  browserChrome("backgroundCreator").create(GET("#header_bg"), 0, 46, 46, true, true);
   
   var win = gui.Window.get();
   win.on("maximize", setMaximized.bind(null, true));

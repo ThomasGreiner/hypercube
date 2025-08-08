@@ -9,7 +9,7 @@
 var database = require("../lib/database");
 var nav = require("../lib/nav");
 
-var visualizer = chrome("visualizer");
+var visualizer = browserChrome("visualizer");
 
 var Movable = (function(html) {
   if(!html) return;

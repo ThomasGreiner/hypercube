@@ -6,7 +6,7 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
-chrome.modules["backgroundCreator"] = function() {
+browserChrome.modules["backgroundCreator"] = function() {
   var gui = require("nw.gui");
   var nav = require("../lib/nav");
   
@@ -158,8 +158,8 @@ chrome.modules["backgroundCreator"] = function() {
       }
       
       if (result.dominantColor) {
-        chrome("renderer").dominantColor = result.dominantColor;
-        chrome("navigation").draw(); // TODO: should be called by event listener (no need to expose draw() anymore then)
+        browserChrome("renderer").dominantColor = result.dominantColor;
+        browserChrome("navigation").draw(); // TODO: should be called by event listener (no need to expose draw() anymore then)
       }
       
       callback.bind(this)();

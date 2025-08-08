@@ -18,19 +18,19 @@ function GET(selector) {
   return document.querySelector(selector);
 }
 
-function chrome(module) {
-  if (module in chrome.modules) {
-    if (typeof chrome.modules[module] == "function") {
-      chrome.modules[module] = chrome.modules[module]();
+function browserChrome(module) {
+  if (module in browserChrome.modules) {
+    if (typeof browserChrome.modules[module] == "function") {
+      browserChrome.modules[module] = browserChrome.modules[module]();
     }
     
-    return chrome.modules[module];
+    return browserChrome.modules[module];
   }
   
-  return chrome.modules[""];
+  return browserChrome.modules[""];
 }
-chrome.modules = Object.create(null);
-chrome.modules[""] = Object.create(null);
+browserChrome.modules = Object.create(null);
+browserChrome.modules[""] = Object.create(null);
 
 (function() {
   var gui = require("nw.gui");
@@ -43,9 +43,9 @@ chrome.modules[""] = Object.create(null);
     }, false);
     
     // initialize necessary modules that are not being required by any module
-    chrome("addressbar");
-    chrome("header");
-    chrome("navigation");
+    browserChrome("addressbar");
+    browserChrome("header");
+    browserChrome("navigation");
     
     // old-style module loading
     Toolbar.init(GET("#toolbar"));

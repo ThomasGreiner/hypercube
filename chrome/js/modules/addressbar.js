@@ -6,7 +6,7 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
-chrome.modules["addressbar"] = function() {
+browserChrome.modules["addressbar"] = function() {
   var nav = require("../lib/nav");
   
   var reURL = /^(([^:]+):(\/\/)?)?(([^\.]+\.)*)([^\/\?]+)(\/.*)?$/;

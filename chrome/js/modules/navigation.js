@@ -6,10 +6,10 @@
  * http://www.opensource.org/licenses/artistic-license-2.0
  */
 
-chrome.modules["navigation"] = function() {
+browserChrome.modules["navigation"] = function() {
   var history = require("../lib/history");
   var nav = require("../lib/nav");
-  var renderer = chrome("renderer");
+  var renderer = browserChrome("renderer");
   
   function clear() {
     ctx.clearRect(0, 0, 100, 100);
